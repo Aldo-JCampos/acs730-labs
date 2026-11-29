@@ -1,0 +1,16 @@
+
+== EC2 instances
+   i-00aff736951983d5d  running  t3.micro  acs730-workstation   (your workstation -- keep this)
+
+== Your AMIs (and their snapshots)
+
+== Unattached EBS volumes
+
+== Snapshots you own
+
+== Non-default security groups
+
+== Terraform state files that still track resources
+
+Nothing left over. Your account is clean.
+
