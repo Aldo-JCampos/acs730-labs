@@ -1,0 +1,10 @@
+assignment2/ansible/roles/webserver/README.md
+assignment2/ansible/roles/webserver/defaults/main.yml
+assignment2/ansible/roles/webserver/handlers/main.yml
+assignment2/ansible/roles/webserver/meta/main.yml
+assignment2/ansible/roles/webserver/tasks/main.yml
+assignment2/ansible/roles/webserver/templates/acs730-web.service.j2
+assignment2/ansible/roles/webserver/templates/index.html.j2
+assignment2/ansible/roles/webserver/tests/inventory
+assignment2/ansible/roles/webserver/tests/test.yml
+assignment2/ansible/roles/webserver/vars/main.yml
