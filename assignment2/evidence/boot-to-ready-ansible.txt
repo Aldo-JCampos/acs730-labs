@@ -1,0 +1,6 @@
+== ansible ==
+t0 (start) = LaunchTime of the instance, as reported by EC2
+t1 (end)   = first HTTP 200 from http://<public-ip>/
+t0 = 2026-11-29T06:54:40+00:00
+t1 = 2026-11-29T06:55:58Z
+ansible: 78 seconds
