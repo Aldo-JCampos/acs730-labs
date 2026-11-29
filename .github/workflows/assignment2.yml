@@ -1,0 +1,88 @@
+name: assignment2-configure
+
+# Scoped to this assignment's folder, exactly as Assignment 1 does it.
+# Apply is manual only: it creates real infrastructure and the term
+# budget is $50.
+on:
+  push:
+    paths:
+      - 'assignment2/**'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Actually create infrastructure (costs money)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  configure:
+    runs-on: ubuntu-latest
+    # Dedicated environment for this assignment (the shared "staging" and "prod"
+    # belong to earlier labs and Assignment 1, so they are left alone).
+    environment: Assignment2_staging
+    defaults:
+      run:
+        working-directory: assignment2/terraform
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Tooling goes in BEFORE provisioning so nothing sits between
+      # "apply" and "converge". boto3 goes into the SAME interpreter as
+      # ansible-core, or the aws_ec2 plugin reports it missing.
+      - name: Install Ansible, the AWS collections and boto3
+        run: |
+          python3 -m pip install --quiet "ansible-core>=2.16" boto3 botocore
+          ansible-galaxy collection install amazon.aws community.aws
+
+      # A native binary the aws_ssm connection plugin shells out to for
+      # every task. A clean runner never has it.
+      - name: Install the SSM Session Manager plugin
+        run: |
+          curl -sSfL -o /tmp/ssm.deb \
+            "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb"
+          sudo dpkg -i /tmp/ssm.deb
+          session-manager-plugin --version
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.3
+          terraform_wrapper: false
+
+      - name: terraform init
+        run: terraform init -input=false
+
+      - name: terraform plan
+        run: terraform plan -input=false
+
+      - name: terraform apply
+        if: inputs.apply
+        run: terraform apply -input=false -auto-approve
+
+      # THE GRADED STEP: immediately after the apply, nothing in between.
+      # The loop only waits for the SSM agent to register - it is not a
+      # manual step.
+      - name: Converge the instances with Ansible
+        if: inputs.apply
+        working-directory: assignment2/ansible
+        run: |
+          for i in $(seq 1 30); do
+            ansible -i inventory/ role_web -m ansible.builtin.ping && break
+            echo "waiting for the SSM agent to register ($i/30)"; sleep 10
+          done
+          ansible-playbook -i inventory/ site.yml -l role_web
