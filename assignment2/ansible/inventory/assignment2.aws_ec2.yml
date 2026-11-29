@@ -1,0 +1,23 @@
+---
+# amazon.aws.aws_ec2 - builds the host list by querying EC2 at run time.
+# No instance id and no IP address is written anywhere in this repository.
+plugin: amazon.aws.aws_ec2
+
+regions:
+  - us-east-1
+
+# Only this assignment's Ansible-managed instances, and only running ones.
+# The golden-AMI instance carries Lab=assignment2-golden, so it is excluded.
+filters:
+  "tag:Lab": assignment2
+  instance-state-name: running
+
+# Session Manager connects by instance id, so the instance id IS the host name.
+hostnames:
+  - instance-id
+
+# Turns the Role tag into the group "role_web", recomputed on every run.
+keyed_groups:
+  - key: tags.Role
+    prefix: role
+    separator: "_"

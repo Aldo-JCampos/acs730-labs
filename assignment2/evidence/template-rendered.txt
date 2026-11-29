@@ -1,0 +1,26 @@
+i-0b8881e23d479c698 | CHANGED | rc=0 >>
+<!doctype html>
+<html>
+  <head><title>ACS730 Assignment 2</title></head>
+  <body>
+    <h1>ACS730 Assignment 2</h1>
+    <p>Host name: ip-172-31-31-158</p>
+    <p>Private IP: 172.31.31.158</p>
+    <p>Distribution: Amazon 2023</p>
+    <p>Served by: acs730web on port 80</p>
+    <p>Build: ansible-converge</p>
+  </body>
+</html>
+i-05f37a034d221ae6c | CHANGED | rc=0 >>
+<!doctype html>
+<html>
+  <head><title>ACS730 Assignment 2</title></head>
+  <body>
+    <h1>ACS730 Assignment 2</h1>
+    <p>Host name: ip-172-31-23-126</p>
+    <p>Private IP: 172.31.23.126</p>
+    <p>Distribution: Amazon 2023</p>
+    <p>Served by: acs730web on port 80</p>
+    <p>Build: ansible-converge</p>
+  </body>
+</html>
