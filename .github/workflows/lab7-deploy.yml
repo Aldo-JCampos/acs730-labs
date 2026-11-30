@@ -53,7 +53,7 @@ jobs:
         run: kubectl -n "$NS" rollout status "deployment/$DEPLOYMENT" --timeout=120s
 
       - name: Smoke test through the Service
-        run: curl -fsS --retry 5 --retry-delay 2 http://localhost:30080/healthz
+        run: curl -fsS --retry 5 --retry-delay 2 --retry-all-errors --retry-connrefused http://localhost:30080/healthz
 
       - name: What is running now
         if: always()
