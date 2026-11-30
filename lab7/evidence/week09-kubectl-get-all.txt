@@ -1,0 +1,12 @@
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES           SELECTOR
+deployment.apps/acs730-lab4   2/2     2            2           33m   app          acs730-lab4:v1   app=acs730-lab4
+
+NAME                  TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE     SELECTOR
+service/acs730-lab4   NodePort   10.96.213.232   <none>        8000:30080/TCP   4m22s   app=acs730-lab4
+
+NAME                    ENDPOINTS                           AGE
+endpoints/acs730-lab4   10.244.0.10:8000,10.244.0.11:8000   4m22s
+
+NAME                               READY   STATUS    RESTARTS   AGE   IP            NODE                   NOMINATED NODE   READINESS GATES
+pod/acs730-lab4-5f54f9fb46-dc622   1/1     Running   0          12m   10.244.0.10   acs730-control-plane   <none>           <none>
+pod/acs730-lab4-5f54f9fb46-hz2vm   1/1     Running   0          12m   10.244.0.11   acs730-control-plane   <none>           <none>
