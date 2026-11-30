@@ -74,3 +74,5 @@ Two experiments, each with a written prediction, what I ran, and what I saw.
 **What I ran:** I changed LOG_LEVEL from "info" to "debug" in configmap.yaml, applied it, and ran `kubectl exec deploy/acs730-lab4 -- printenv LOG_LEVEL`. Then I ran `kubectl rollout restart` and printed it again. Afterwards I set it back to "info", applied it, restarted again, and ran `git diff --stat lab7/k8s/configmap.yaml`.
  
 **What I saw:** Right after `configmap/acs730-lab4-config configured`, printenv still printed `info`. After `rollout restart` it printed `debug`. Values pulled in with `envFrom` are copied into the container's environment when the container starts, so editing the ConfigMap does not change pods that are already running. A deploy that only edits a ConfigMap can report success while changing nothing, which is why the Week 10 pipeline cannot just apply manifests and trust the result. After reverting and restarting, `git diff --stat` printed nothing, so the repository matches what I committed.
+
+<!-- trigger test -->
