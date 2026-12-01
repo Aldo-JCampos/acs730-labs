@@ -13,4 +13,14 @@ acs730-lab4   2/2     2            2           9h
 NAME                          READY   STATUS    RESTARTS   AGE
 acs730-lab4-6ff468645-k7kxw   1/1     Running   0          6h44m
 acs730-lab4-6ff468645-tqtcz   1/1     Running   0          6h44m
-/healthz
+
+=== note: the section above was captured right after: kubectl -n lab7 rollout undo deployment/acs730-lab4 --to-revision=6 (image sha-c6efe4a9dcf9) ===
+=== LATER STATE: after the revert PR (#28) was merged and lab7-deploy redeployed main ===
+b4e5bc3 Merge pull request #28 from Aldo-JCampos/lab7-fix-probe
+deployment "acs730-lab4" successfully rolled out
+acs730-lab4:sha-b4e5bc3a2047
+NAME                           READY   STATUS    RESTARTS   AGE
+acs730-lab4-58959d8c8d-hwnxm   1/1     Running   0          9m35s
+acs730-lab4-58959d8c8d-qj6bq   1/1     Running   0          9m39s
+{"status":"ok","version":"v1"}
+
