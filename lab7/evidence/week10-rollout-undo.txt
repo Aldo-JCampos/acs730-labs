@@ -1,0 +1,16 @@
+=== history ===
+deployment.apps/acs730-lab4 
+REVISION  CHANGE-CAUSE
+2         <none>
+5         <none>
+8         <none>
+9         <none>
+10        <none>
+
+=== after undo ===
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE
+acs730-lab4   2/2     2            2           9h
+NAME                          READY   STATUS    RESTARTS   AGE
+acs730-lab4-6ff468645-k7kxw   1/1     Running   0          6h44m
+acs730-lab4-6ff468645-tqtcz   1/1     Running   0          6h44m
+/healthz
