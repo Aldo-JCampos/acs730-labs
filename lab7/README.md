@@ -90,30 +90,36 @@ The undo only changed the cluster. `main` still contained the broken probe path,
 
 ## Experiments
 
-### Experiment 1 (Week 9): imagePullPolicy Always
+Four experiments (two in Week 9, two in Week 10), each with a written prediction, what I ran, and what I saw.
 
-Prediction: with `imagePullPolicy: Always`, the node would try to pull `acs730-lab4` from a registry on every pod start, and the image only exists in the kind node (loaded with `kind load`), so the new pods would fail to pull.
-Result: the new pods went to ErrImagePull and then ImagePullBackOff. The old pods kept serving the whole time, because the rolling update will not remove a working pod until its replacement is Ready.
-Why: `Always` ignores the image already on the node and asks the registry, which does not have a locally built image. Local-only images need `IfNotPresent` or `Never`.
+### Experiment 1: Make the pull policy lie
+ 
+**Prediction:** The image acs730-lab4:v1 is already in the node's image store, but I expected `imagePullPolicy: Always` to make the kubelet try to pull it from a registry anyway. Since there is no registry, I predicted the new pod would fail while the two existing pods kept serving.
+ 
+**What I ran:** I patched the Deployment to `imagePullPolicy: Always`, waited 20 seconds, then ran `kubectl -n lab7 get pods` and `kubectl -n lab7 describe pod`. Then I ran `kubectl apply -f lab7/k8s/deployment.yaml` and `kubectl -n lab7 rollout status` to put it back.
+ 
+**What I saw:** The rollout created a third pod, acs730-lab4-7f89d97794-xcbbm, which sat at 0/1 `ErrImagePull` and then `ImagePullBackOff`. The events said it failed to pull `docker.io/library/acs730-lab4:v1` with "pull access denied, repository does not exist". The two old pods stayed 1/1 Running the whole time, because the rolling update never got a Ready pod to replace them with. `Always` forces a registry pull on every container start no matter what is on the node, and no registry has my locally built image. Tagging the image `latest` would cause the same failure with nobody editing a policy line, because `latest` defaults to `Always`. Re-applying deployment.yaml restored `IfNotPresent` and the rollout finished successfully.
+ 
+### Experiment 2: Change a ConfigMap and watch nothing happen
+ 
+**Prediction:** I predicted the running pods would keep LOG_LEVEL=info after I applied the edited ConfigMap, and would only see debug after a restart.
+ 
+**What I ran:** I changed LOG_LEVEL from "info" to "debug" in configmap.yaml, applied it, and ran `kubectl exec deploy/acs730-lab4 -- printenv LOG_LEVEL`. Then I ran `kubectl rollout restart` and printed it again. Afterwards I set it back to "info", applied it, restarted again, and ran `git diff --stat lab7/k8s/configmap.yaml`.
+ 
+**What I saw:** Right after `configmap/acs730-lab4-config configured`, printenv still printed `info`. After `rollout restart` it printed `debug`. Values pulled in with `envFrom` are copied into the container's environment when the container starts, so editing the ConfigMap does not change pods that are already running. A deploy that only edits a ConfigMap can report success while changing nothing, which is why the Week 10 pipeline cannot just apply manifests and trust the result. After reverting and restarting, `git diff --stat` printed nothing, so the repository matches what I committed.
 
-### Experiment 2 (Week 9): ConfigMap change
+### Experiment 3 (Week 10, X.3): Shrink the Role until it breaks
 
-Prediction: editing the ConfigMap (log level info to debug) would not change the running pods' environment by itself.
-Result: `printenv` in the pods showed `info` until I ran `kubectl rollout restart`, and only then `debug`.
-Why: values from `envFrom` are copied into the container's environment when it starts. Changing the ConfigMap does not restart pods, so a restart is needed.
+**Prediction:** With the permission to patch deployments removed from the `lab7-deployer` Role, the pipeline would fail at the kubectl step with a Forbidden error, quickly, without ever reaching the rollout gate.
 
-### Experiment 3 (Week 10, X.3): remove a permission from the deployer Role
+**What I ran:** I removed the patch permission from the Role, started `lab7-deploy` with `workflow_dispatch` on main, then read the failed log. I restored the Role and re-ran the deploy so main finished green.
 
-Prediction: with the patch permission removed from the `lab7-deployer` Role, the pipeline would fail at the kubectl step with a Forbidden error, quickly, without reaching the rollout gate.
-Result: the `workflow_dispatch` run on main failed in 11 s (run 46519266542) with an error saying the ServiceAccount cannot patch deployments. After I restored the Role, the re-run went green in 12 s (run 46523471994).
-Why: the pipeline can only do what the Role allows. RBAC is enforced by the API server for every request, so a missing verb is a hard failure, and restoring the Role fixed it without touching the workflow.
+**What I saw:** The run failed in 11 s (run 46519266542) with an error saying the ServiceAccount cannot patch deployments. After the Role was restored, the re-run went green in 12 s (run 46523471994). RBAC is enforced by the API server on every request, so a missing verb is a hard failure, and restoring the Role fixed it without touching the workflow.
 
-### Experiment 4 (Week 10, X.4): does a pull request trigger the deploy?
+### Experiment 4 (Week 10, X.4): Test the trigger, not the permissions
 
-Prediction: a PR from a branch would run only `lab7-ci`, because `lab7-deploy` has no `pull_request` trigger.
-Result: on PR #26 (`lab7-trigger-test`), `lab7-ci/validate` passed, along with the other repos' CI jobs (`lab3-ci`, `lab4-ci`). No `lab7-deploy` run appeared for the PR; the only `lab7-deploy` entries were push and `workflow_dispatch` runs on main. I closed the PR and deleted the branch, and main stayed clean.
-Why: this is the control that matters most for a self-hosted runner. A PR can come from a fork, and if it triggered the deploy, a stranger's code would run on my workstation with access to my cluster.
+**Prediction:** A pull request from a branch would run only `lab7-ci`, because `lab7-deploy` has no `pull_request` trigger.
 
-## Image tags in Week 10
+**What I ran:** I pushed a branch (`lab7-trigger-test`) with a trivial change, opened PR #26 and watched the runs with `gh run list`. I did not merge it; I closed it with `gh pr close 26 --delete-branch`.
 
-Week 9 used the fixed tag v1. In Week 10 the pipeline tags each image sha-<commit>, so every deploy traces to one commit and a rollback has a specific version to return to (sha-c6efe4a9dcf9 before the break, sha-b4e5bc3a2047 after the fix).
+**What I saw:** `lab7-ci/validate` passed on the PR, along with `lab3-ci` and `lab4-ci`. No `lab7-deploy` run appeared; its only entries were push and `workflow_dispatch` runs on main. The red `lab3-deploy` runs on PRs belong to the unrelated Lab 3 workflow. This is the control that matters most for a self-hosted runner: a PR can come from a fork, and if it triggered the deploy, a stranger's code would run on my workstation.
