@@ -34,13 +34,13 @@ spec:
                   key: APP_TOKEN
           readinessProbe:
             httpGet:
-              path: /healthz
+              path: /not-a-real-path
               port: 8000
             initialDelaySeconds: 2
             periodSeconds: 5
           livenessProbe:
             httpGet:
-              path: /healthz
+              path: /not-a-real-path
               port: 8000
             initialDelaySeconds: 10
             periodSeconds: 10
