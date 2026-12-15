@@ -1,0 +1,10 @@
+tfsec (HIGH and above)	fail	6s	https://github.com/Aldo-JCampos/acs730-labs/actions/runs/49470610139/job/152289707411	
+report	pass	5s	https://github.com/Aldo-JCampos/acs730-labs/actions/runs/49470610316/job/152290039541	
+smoke	pass	8s	https://github.com/Aldo-JCampos/acs730-labs/actions/runs/49470610316/job/152289994367	
+summary	pass	4s	https://github.com/Aldo-JCampos/acs730-labs/actions/runs/49470610316/job/152290080171	
+publish	skipping	0	https://github.com/Aldo-JCampos/acs730-labs/actions/runs/49470610316/job/152289997573	
+build	pass	19s	https://github.com/Aldo-JCampos/acs730-labs/actions/runs/49470610316/job/152289835815	
+image / build	pass	24s	https://github.com/Aldo-JCampos/acs730-labs/actions/runs/49470610316/job/152289836002	
+static-checks	pass	6s	https://github.com/Aldo-JCampos/acs730-labs/actions/runs/49470610306/job/152289707610	
+test (3.11)	pass	14s	https://github.com/Aldo-JCampos/acs730-labs/actions/runs/49470610316/job/152289708039	
+test (3.12)	pass	13s	https://github.com/Aldo-JCampos/acs730-labs/actions/runs/49470610316/job/152289707663	
