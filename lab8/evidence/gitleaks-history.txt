@@ -1,0 +1,11 @@
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+[90m5:57AM[0m [32mINF[0m 74 commits scanned.
+[90m5:57AM[0m [32mINF[0m scan completed in 488ms
+[90m5:57AM[0m [32mINF[0m no leaks found
+gitleaks exit status: 0
