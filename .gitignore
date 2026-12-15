@@ -10,3 +10,9 @@ crash.log
 credentials
 tfplan
 vars.sh
+.env.local
+*.tfstate
+*.tfstate.*
+.terraform/
+*.pem
+manifest.json
