@@ -1,0 +1,82 @@
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available 
+for the time being, although our engineering 
+attention will be directed at Trivy going forward.
+
+You can read more here: 
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+
+Result #1 CRITICAL Security group rule allows ingress from public internet. 
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+  main.tf:52
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+   42    resource "aws_security_group" "admin" {
+   ..  
+   52  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   62    }
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-ingress-sgr
+      Impact Your port exposed to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-ingress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group_rule#cidr_blocks
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #2 HIGH EBS volume is not encrypted. 
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+  main.tf:35
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+   32    resource "aws_ebs_volume" "scratch" {
+   33      availability_zone = "${var.region}a"
+   34      size              = 1
+   35  [   encrypted         = false (false)
+   36    
+   37      tags = {
+   38        Name = "acs730-lab8-scratch"
+   39      }
+   40    }
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-enable-volume-encryption
+      Impact Unencrypted sensitive data is vulnerable to compromise.
+  Resolution Enable encryption of EBS volumes
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/enable-volume-encryption/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ebs_volume#encrypted
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  timings
+  ──────────────────────────────────────────
+  disk i/o             54.643µs
+  parsing              750.889µs
+  adaptation           161.771µs
+  checks               8.882958ms
+  total                9.850261ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     12
+  files read           3
+
+  results
+  ──────────────────────────────────────────
+  passed               8
+  ignored              8
+  critical             1
+  high                 1
+  medium               0
+  low                  0
+
+  8 passed, 8 ignored, 2 potential problem(s) detected.
+
