@@ -70,13 +70,28 @@ jobs:
       - name: Apply manifests
         run: |
           kubectl apply -f final-practice/k8s/namespace.yaml
-          kubectl apply -f final-practice/k8s/
+          kubectl apply -f final-practice/k8s/configmap.yaml
+          kubectl apply -f final-practice/k8s/service.yaml
+          sed "s|image: acs730-web:final-practice|image: $IMAGE|" final-practice/k8s/deployment.yaml | kubectl apply -f -
 
       - name: Update the Deployment to this commit's image
         run: kubectl -n "$NS" set image deployment/acs730-web "web=$IMAGE"
 
+      - name: Verify the rollout
+        id: rollout
+        run: kubectl -n "$NS" rollout status deployment/acs730-web --timeout=120s
+
       - name: Smoke test
-        run: curl -fsS http://localhost:30080/healthz
+        id: smoke
+        run: |
+          deadline=$((SECONDS + 30))
+          until curl -fsS --max-time 3 http://localhost:30080/healthz; do
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "Smoke test still failing after 30 seconds"
+              exit 1
+            fi
+            sleep 2
+          done
 
       - name: Diagnostics on failure
         if: failure()
@@ -84,3 +99,9 @@ jobs:
           kubectl -n "$NS" get pods -o wide
           kubectl -n "$NS" describe deployment/acs730-web
           kubectl -n "$NS" logs -l app=acs730-web --tail=50 --all-containers || true
+
+      - name: Roll back
+        if: failure() && (steps.rollout.outcome == 'failure' || steps.smoke.outcome == 'failure')
+        run: |
+          kubectl -n "$NS" rollout undo deployment/acs730-web
+          kubectl -n "$NS" rollout status deployment/acs730-web --timeout=120s
