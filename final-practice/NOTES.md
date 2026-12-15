@@ -2,8 +2,4 @@
 
 ## Task 5: the monitoring signal
 
-<!-- Replace this line with one sentence naming the signal your alarm or panel
-     watches, and what it would have told you about the broken Deployment in
-     Task 2 had it existed beforehand. -->
-
-TODO
+Had it existed beforehand, the AvailableReplicas alarm would have shown that the broken Deployment had no available Pods, because its labels did not match the selector and its container port was 8080 while the app listens on 8000. I chose fewer than 2 for three 60-second periods because a healthy rollout with 2 replicas and maxUnavailable 0 should never drop below 2, while three minutes ignores a brief Pod restart.

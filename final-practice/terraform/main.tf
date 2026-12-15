@@ -42,6 +42,16 @@ variable "app_port" {
   default     = 8000
 }
 
+variable "allowed_cidr" {
+  description = "CIDR allowed to reach the NodePort."
+  type        = string
+
+  validation {
+    condition     = can(cidrhost(var.allowed_cidr, 0)) && var.allowed_cidr != "0.0.0.0/0"
+    error_message = "allowed_cidr must be a valid CIDR and must not be 0.0.0.0/0."
+  }
+}
+
 locals {
   common_tags = {
     Project   = var.project
@@ -76,11 +86,11 @@ resource "aws_security_group" "app" {
   vpc_id      = aws_vpc.app.id
 
   ingress {
-    description = "Application and node ports"
-    from_port   = 0
-    to_port     = 65535
+    description = "NodePort from the allowed CIDR only"
+    from_port   = 30080
+    to_port     = 30080
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [var.allowed_cidr]
   }
 
   egress {

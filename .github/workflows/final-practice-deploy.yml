@@ -46,8 +46,7 @@ jobs:
           tfsec --version
 
       - name: Scan the Terraform
-        continue-on-error: true
-        run: tfsec final-practice/terraform --no-color
+        run: tfsec final-practice/terraform --no-color --minimum-severity HIGH
 
   deploy:
     name: deploy to kubernetes
