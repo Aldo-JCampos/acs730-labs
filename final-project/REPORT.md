@@ -23,3 +23,4 @@ TODO
 
 ## 7. Course retrospective
 TODO
+<!-- cold start 2026-12-16T20:38:07Z -->
