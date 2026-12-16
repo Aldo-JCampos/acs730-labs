@@ -1,0 +1,32 @@
+name: final-project-security
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tfsec:
+    name: tfsec
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tfsec 1.28.14
+        run: |
+          curl -sSfL --retry 5 -o /tmp/tfsec \
+            https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-linux-amd64
+          sudo install -m 0755 /tmp/tfsec /usr/local/bin/tfsec
+      - name: Scan final-project/terraform (any finding fails the check)
+        run: tfsec final-project/terraform --no-color
+
+  checkov:
+    name: checkov
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checkov 3.4.3
+        run: pip install checkov==3.4.3
+      - name: Scan final-project/terraform (any finding fails the check)
+        run: checkov -d final-project/terraform --framework terraform --compact --quiet

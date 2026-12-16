@@ -41,11 +41,13 @@ data "aws_ssm_parameter" "db_password" {
 # Author: Aldo Campos. Date: 2026-12-15.
 # tfsec:ignore:aws-ec2-no-public-egress-sgr
 resource "aws_security_group" "web" {
+  #checkov:skip=CKV_AWS_382: The VM needs outbound HTTPS to SSM and package repos and the default VPC lab has no NAT or endpoints
   name        = "${local.name}-sg"
   description = "ACS730 Assignment 1 ${var.environment} web servers - port 80 in, nothing else"
 
   # There is deliberately no port 22 rule. Access is by Session Manager.
   ingress {
+    description = "App port from the allowed CIDRs only"
     from_port   = var.app_port # CHANGED: was 80
     to_port     = var.app_port # CHANGED: was 80
     protocol    = "tcp"
@@ -53,6 +55,7 @@ resource "aws_security_group" "web" {
   }
 
   egress {
+    description = "Outbound for SSM and package repos"
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
@@ -63,6 +66,8 @@ resource "aws_security_group" "web" {
 }
 
 resource "aws_instance" "web" {
+  #checkov:skip=CKV_AWS_126: Lab sized t3.micro, basic metrics plus the status check alarm are enough and detailed monitoring is billable
+  #checkov:skip=CKV_AWS_135: t3 instance types are EBS optimized by default
   count                  = var.instance_count
   ami                    = var.ami_id != "" ? var.ami_id : data.aws_ami.al2023.id # CHANGED: optional golden AMI
   instance_type          = var.instance_type
