@@ -1,0 +1,19 @@
+=== Wed Dec 16 18:49:43 UTC 2026 ===
+--- frontend (calls backend) ---
+{
+  "backend_reachable": true,
+  "backend_response": {
+    "host": "ip-172-31-17-156.ec2.internal",
+    "message": "hello from the VM backend",
+    "service": "backend",
+    "version": "golden-ami"
+  },
+  "service": "frontend"
+}
+--- backend directly ---
+{
+  "host": "ip-172-31-17-156.ec2.internal",
+  "message": "hello from the VM backend",
+  "service": "backend",
+  "version": "golden-ami"
+}

@@ -16,3 +16,4 @@ vars.sh
 .terraform/
 *.pem
 manifest.json
+__pycache__/

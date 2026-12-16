@@ -1,0 +1,300 @@
+deploy	Set up job	﻿2026-12-16T18:42:11.1379859Z Current runner version: '2.339.0'
+deploy	Set up job	2026-12-16T18:42:11.1394552Z Runner name: 'ip-172-31-34-139'
+deploy	Set up job	2026-12-16T18:42:11.1396391Z Runner group name: 'Default'
+deploy	Set up job	2026-12-16T18:42:11.1398462Z Machine name: 'ip-172-31-34-139'
+deploy	Set up job	2026-12-16T18:42:11.1405148Z ##[group]GITHUB_TOKEN Permissions
+deploy	Set up job	2026-12-16T18:42:11.1410330Z Contents: read
+deploy	Set up job	2026-12-16T18:42:11.1411684Z Metadata: read
+deploy	Set up job	2026-12-16T18:42:11.1412986Z ##[endgroup]
+deploy	Set up job	2026-12-16T18:42:11.1417451Z Secret source: Actions
+deploy	Set up job	2026-12-16T18:42:11.1419727Z Cache mode: write
+deploy	Set up job	2026-12-16T18:42:11.1421878Z Prepare workflow directory
+deploy	Set up job	2026-12-16T18:42:11.2330991Z Prepare all required actions
+deploy	Set up job	2026-12-16T18:42:11.2466056Z Getting action download info
+deploy	Set up job	2026-12-16T18:42:11.5098172Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+deploy	Set up job	2026-12-16T18:42:11.8861187Z Complete job name: deploy
+deploy	Run actions/checkout@v4	﻿2026-12-16T18:42:12.0327273Z ##[group]Run actions/checkout@v4
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0328775Z with:
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0329492Z   repository: Aldo-JCampos/acs730-labs
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0335880Z   token: ***
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0336549Z   ssh-strict: true
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0337187Z   ssh-user: git
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0337838Z   persist-credentials: true
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0338753Z   clean: true
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0339832Z   sparse-checkout-cone-mode: true
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0340847Z   fetch-depth: 1
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0341617Z   fetch-tags: false
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0342391Z   show-progress: true
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0343119Z   lfs: false
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0343941Z   submodules: false
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0344749Z   set-safe-directory: true
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0345610Z   allow-unsafe-pr-checkout: false
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0347029Z env:
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0347762Z   CLUSTER: acs730
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0348534Z   NS: final-project
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0349470Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0350738Z   BACKEND_URL: http://172.31.17.156:8080
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.0351577Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.2891712Z Syncing repository: Aldo-JCampos/acs730-labs
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4328833Z ##[group]Getting Git version info
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4350853Z Working directory is '/home/ec2-user/actions-runner/_work/acs730-labs/acs730-labs'
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4376510Z [command]/usr/bin/git version
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4378615Z git version 2.50.1
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4384925Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4396352Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/f331b53c-2689-44cd-850c-f96fed7601ca/.gitconfig'
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4401710Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/f331b53c-2689-44cd-850c-f96fed7601ca' before making global git config changes
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4413082Z Adding repository directory to the temporary git global config as a safe directory
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4417209Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/acs730-labs/acs730-labs
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4423398Z [command]/usr/bin/git config --local --get remote.origin.url
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4425975Z https://github.com/Aldo-JCampos/acs730-labs
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4431650Z ##[group]Removing previously created refs, to avoid conflicts
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4434720Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4437301Z refs/heads/main
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4441479Z [command]/usr/bin/git checkout --detach
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4443753Z HEAD is now at 45d9b7f final-practice: tasks 4-5
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4454850Z [command]/usr/bin/git branch --delete --force main
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4456957Z Deleted branch main (was 45d9b7f).
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4511113Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4540457Z [command]/usr/bin/git submodule status
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4563874Z ##[group]Cleaning the repository
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4565944Z [command]/usr/bin/git clean -ffdx
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4569774Z [command]/usr/bin/git reset --hard HEAD
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4571975Z HEAD is now at 45d9b7f final-practice: tasks 4-5
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4577547Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4581958Z ##[group]Disabling automatic garbage collection
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4584345Z [command]/usr/bin/git config --local gc.auto 0
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4590190Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4593551Z ##[group]Setting up auth
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4597895Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4614785Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4940730Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.4954903Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.5315007Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.5354324Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.5681720Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.5727575Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.5730128Z ##[group]Fetching the repository
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.5746370Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5b210fa468f5403483bfca4a4a232214ef404ad1:refs/remotes/origin/main
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.8959229Z From https://github.com/Aldo-JCampos/acs730-labs
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.8962338Z  + 45d9b7f...5b210fa 5b210fa468f5403483bfca4a4a232214ef404ad1 -> origin/main  (forced update)
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.8989079Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.8991183Z ##[group]Determining the checkout info
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.8993537Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.8999918Z [command]/usr/bin/git sparse-checkout disable
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9060752Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9095401Z ##[group]Checking out the ref
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9099961Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9264356Z Warning: you are leaving 1 commit behind, not connected to
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9266962Z any of your branches:
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9267941Z 
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9268687Z   45d9b7f final-practice: tasks 4-5
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9269844Z 
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9271010Z If you want to keep it by creating a new branch, this may be a good time
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9273074Z to do so with:
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9273874Z 
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9274535Z  git branch <new-branch-name> 45d9b7f
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9275543Z 
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9276501Z Switched to a new branch 'main'
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9278036Z branch 'main' set up to track 'origin/main'.
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9284983Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9407618Z [command]/usr/bin/git log -1 --format=%H
+deploy	Run actions/checkout@v4	2026-12-16T18:42:12.9415583Z 5b210fa468f5403483bfca4a4a232214ef404ad1
+deploy	Record credential model (requirement 4 evidence)	﻿2026-12-16T18:42:12.9741109Z ##[group]Run echo "event=push ref=refs/heads/main sha=5b210fa468f5403483bfca4a4a232214ef404ad1"
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9743622Z ^[[36;1mecho "event=push ref=refs/heads/main sha=5b210fa468f5403483bfca4a4a232214ef404ad1"^[[0m
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9745343Z ^[[36;1mecho "Key id prefix: ${AWS_ACCESS_KEY_ID:0:4}  (ASIA = temporary session key; AKIA would be a long-lived key = FAIL)"^[[0m
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9747017Z ^[[36;1mecho "Session token present: $([ -n "$AWS_SESSION_TOKEN" ] && echo yes || echo no)"^[[0m
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9748173Z ^[[36;1maws sts get-caller-identity^[[0m
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9749634Z ^[[36;1mecho "Kubernetes identity: $(kubectl auth whoami 2>/dev/null || echo 'final-deployer ServiceAccount (namespaced Role, 24h token)')"^[[0m
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9752160Z ^[[36;1mecho "Design: session-scoped Academy creds refreshed per session by scripts/refresh-gha-creds.sh; the Assignment 1 OIDC trust policy is the written design for a real account."^[[0m
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9761885Z shell: /usr/bin/bash -e {0}
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9762765Z env:
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9763367Z   CLUSTER: acs730
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9764014Z   NS: final-project
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9764799Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9765715Z   BACKEND_URL: http://172.31.17.156:8080
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9766834Z   AWS_ACCESS_KEY_ID: ***
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9767743Z   AWS_SECRET_ACCESS_KEY: ***
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9776369Z   AWS_SESSION_TOKEN: ***
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9777049Z   AWS_REGION: us-east-1
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9777696Z ##[endgroup]
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9886386Z event=push ref=refs/heads/main sha=5b210fa468f5403483bfca4a4a232214ef404ad1
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9889247Z Key id prefix: ASIA  (ASIA = temporary session key; AKIA would be a long-lived key = FAIL)
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:12.9894238Z Session token present: yes
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:13.6450658Z {
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:13.6469749Z     "UserId": "AROAY6Q4LI4FSZVFDRMA2:user5412341=acampos-perez@myseneca.ca",
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:13.6514628Z     "Account": "615313524491",
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:13.6523970Z     "Arn": "arn:aws:sts::615313524491:assumed-role/voclabs/user5412341=acampos-perez@myseneca.ca"
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:13.6528426Z }
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:13.7826441Z Kubernetes identity: ATTRIBUTE                                           VALUE
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:13.7843453Z Username                                            system:serviceaccount:final-project:final-deployer
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:13.7846890Z UID                                                 28c597b4-d0e0-4ad1-b089-7e01d13ad5e5
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:13.7850680Z Groups                                              [system:serviceaccounts system:serviceaccounts:final-project system:authenticated]
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:13.7854657Z Extra: authentication.kubernetes.io/credential-id   [JTI=9e180072-a57b-485f-b128-9c1f6d116736]
+deploy	Record credential model (requirement 4 evidence)	2026-12-16T18:42:13.7857288Z Design: session-scoped Academy creds refreshed per session by scripts/refresh-gha-creds.sh; the Assignment 1 OIDC trust policy is the written design for a real account.
+deploy	Compute an image tag from the commit	﻿2026-12-16T18:42:13.7952974Z ##[group]Run echo "tag=sha-${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+deploy	Compute an image tag from the commit	2026-12-16T18:42:13.7954607Z ^[[36;1mecho "tag=sha-${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"^[[0m
+deploy	Compute an image tag from the commit	2026-12-16T18:42:13.7960288Z shell: /usr/bin/bash -e {0}
+deploy	Compute an image tag from the commit	2026-12-16T18:42:13.7961411Z env:
+deploy	Compute an image tag from the commit	2026-12-16T18:42:13.7962569Z   CLUSTER: acs730
+deploy	Compute an image tag from the commit	2026-12-16T18:42:13.7963603Z   NS: final-project
+deploy	Compute an image tag from the commit	2026-12-16T18:42:13.7964741Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Compute an image tag from the commit	2026-12-16T18:42:13.7966251Z   BACKEND_URL: http://172.31.17.156:8080
+deploy	Compute an image tag from the commit	2026-12-16T18:42:13.7967534Z ##[endgroup]
+deploy	Build the frontend image	﻿2026-12-16T18:42:13.8107043Z ##[group]Run docker build -t "final-frontend:sha-5b210fa468f5" final-project/app/frontend
+deploy	Build the frontend image	2026-12-16T18:42:13.8109005Z ^[[36;1mdocker build -t "final-frontend:sha-5b210fa468f5" final-project/app/frontend^[[0m
+deploy	Build the frontend image	2026-12-16T18:42:13.8113558Z shell: /usr/bin/bash -e {0}
+deploy	Build the frontend image	2026-12-16T18:42:13.8114909Z env:
+deploy	Build the frontend image	2026-12-16T18:42:13.8115805Z   CLUSTER: acs730
+deploy	Build the frontend image	2026-12-16T18:42:13.8116750Z   NS: final-project
+deploy	Build the frontend image	2026-12-16T18:42:13.8117810Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Build the frontend image	2026-12-16T18:42:13.8119034Z   BACKEND_URL: http://172.31.17.156:8080
+deploy	Build the frontend image	2026-12-16T18:42:13.8120282Z ##[endgroup]
+deploy	Build the frontend image	2026-12-16T18:42:14.2059964Z #0 building with "default" instance using docker driver
+deploy	Build the frontend image	2026-12-16T18:42:14.2062565Z 
+deploy	Build the frontend image	2026-12-16T18:42:14.2063501Z #1 [internal] load build definition from Dockerfile
+deploy	Build the frontend image	2026-12-16T18:42:14.2065746Z #1 transferring dockerfile: 292B done
+deploy	Build the frontend image	2026-12-16T18:42:14.2067720Z #1 DONE 0.0s
+deploy	Build the frontend image	2026-12-16T18:42:14.2068699Z 
+deploy	Build the frontend image	2026-12-16T18:42:14.2069742Z #2 [internal] load metadata for docker.io/library/python:3.12-slim
+deploy	Build the frontend image	2026-12-16T18:42:14.2422715Z #2 DONE 0.2s
+deploy	Build the frontend image	2026-12-16T18:42:14.3233662Z 
+deploy	Build the frontend image	2026-12-16T18:42:14.3235736Z #3 [internal] load .dockerignore
+deploy	Build the frontend image	2026-12-16T18:42:14.3241028Z #3 transferring context: 2B done
+deploy	Build the frontend image	2026-12-16T18:42:14.3244580Z #3 DONE 0.0s
+deploy	Build the frontend image	2026-12-16T18:42:14.3248093Z 
+deploy	Build the frontend image	2026-12-16T18:42:14.3250484Z #4 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+deploy	Build the frontend image	2026-12-16T18:42:14.3254065Z #4 DONE 0.0s
+deploy	Build the frontend image	2026-12-16T18:42:14.3255477Z 
+deploy	Build the frontend image	2026-12-16T18:42:14.3256642Z #5 [internal] load build context
+deploy	Build the frontend image	2026-12-16T18:42:14.3260195Z #5 transferring context: 860B done
+deploy	Build the frontend image	2026-12-16T18:42:14.3262311Z #5 DONE 0.0s
+deploy	Build the frontend image	2026-12-16T18:42:14.3266159Z 
+deploy	Build the frontend image	2026-12-16T18:42:14.3269339Z #6 [3/5] COPY requirements.txt .
+deploy	Build the frontend image	2026-12-16T18:42:14.3271564Z #6 CACHED
+deploy	Build the frontend image	2026-12-16T18:42:14.3453406Z 
+deploy	Build the frontend image	2026-12-16T18:42:14.3459104Z #7 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+deploy	Build the frontend image	2026-12-16T18:42:14.3462454Z #7 CACHED
+deploy	Build the frontend image	2026-12-16T18:42:14.3463811Z 
+deploy	Build the frontend image	2026-12-16T18:42:14.3464853Z #8 [2/5] WORKDIR /app
+deploy	Build the frontend image	2026-12-16T18:42:14.3467026Z #8 CACHED
+deploy	Build the frontend image	2026-12-16T18:42:14.3468169Z 
+deploy	Build the frontend image	2026-12-16T18:42:14.3469186Z #9 [5/5] COPY app.py .
+deploy	Build the frontend image	2026-12-16T18:42:14.3471201Z #9 CACHED
+deploy	Build the frontend image	2026-12-16T18:42:14.3472340Z 
+deploy	Build the frontend image	2026-12-16T18:42:14.3473248Z #10 exporting to image
+deploy	Build the frontend image	2026-12-16T18:42:14.3475462Z #10 exporting layers done
+deploy	Build the frontend image	2026-12-16T18:42:14.3478265Z #10 writing image sha256:163e93614bb9a343cf0c84121fa724cf0c6dab0e77ea6665e781c8738cc8dcf0 done
+deploy	Build the frontend image	2026-12-16T18:42:14.3481774Z #10 naming to docker.io/library/final-frontend:sha-5b210fa468f5 done
+deploy	Build the frontend image	2026-12-16T18:42:14.3483280Z #10 DONE 0.0s
+deploy	Load the image into the kind cluster	﻿2026-12-16T18:42:14.3576770Z ##[group]Run kind load docker-image "final-frontend:sha-5b210fa468f5" --name "$CLUSTER"
+deploy	Load the image into the kind cluster	2026-12-16T18:42:14.3578808Z ^[[36;1mkind load docker-image "final-frontend:sha-5b210fa468f5" --name "$CLUSTER"^[[0m
+deploy	Load the image into the kind cluster	2026-12-16T18:42:14.3584291Z shell: /usr/bin/bash -e {0}
+deploy	Load the image into the kind cluster	2026-12-16T18:42:14.3585352Z env:
+deploy	Load the image into the kind cluster	2026-12-16T18:42:14.3586230Z   CLUSTER: acs730
+deploy	Load the image into the kind cluster	2026-12-16T18:42:14.3587202Z   NS: final-project
+deploy	Load the image into the kind cluster	2026-12-16T18:42:14.3588314Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Load the image into the kind cluster	2026-12-16T18:42:14.3589607Z   BACKEND_URL: http://172.31.17.156:8080
+deploy	Load the image into the kind cluster	2026-12-16T18:42:14.3590728Z ##[endgroup]
+deploy	Load the image into the kind cluster	2026-12-16T18:42:14.5498127Z Image with ID: sha256:163e93614bb9a343cf0c84121fa724cf0c6dab0e77ea6665e781c8738cc8dcf0 already present on the node acs730-control-plane but is missing the tag docker.io/library/final-frontend:sha-5b210fa468f5. re-tagging...
+deploy	Write BACKEND_URL into the cluster	﻿2026-12-16T18:42:14.6735474Z ##[group]Run test -n "$BACKEND_URL" || { echo "BACKEND_URL variable is empty - set it (Phase 2.4)"; exit 1; }
+deploy	Write BACKEND_URL into the cluster	2026-12-16T18:42:14.6737675Z ^[[36;1mtest -n "$BACKEND_URL" || { echo "BACKEND_URL variable is empty - set it (Phase 2.4)"; exit 1; }^[[0m
+deploy	Write BACKEND_URL into the cluster	2026-12-16T18:42:14.6739396Z ^[[36;1mecho "backend: $BACKEND_URL"^[[0m
+deploy	Write BACKEND_URL into the cluster	2026-12-16T18:42:14.6740764Z ^[[36;1mkubectl -n "$NS" create configmap frontend-config \^[[0m
+deploy	Write BACKEND_URL into the cluster	2026-12-16T18:42:14.6742503Z ^[[36;1m  --from-literal=BACKEND_URL="$BACKEND_URL" --dry-run=client -o yaml | kubectl apply -f -^[[0m
+deploy	Write BACKEND_URL into the cluster	2026-12-16T18:42:14.6747506Z shell: /usr/bin/bash -e {0}
+deploy	Write BACKEND_URL into the cluster	2026-12-16T18:42:14.6748516Z env:
+deploy	Write BACKEND_URL into the cluster	2026-12-16T18:42:14.6749386Z   CLUSTER: acs730
+deploy	Write BACKEND_URL into the cluster	2026-12-16T18:42:14.6750313Z   NS: final-project
+deploy	Write BACKEND_URL into the cluster	2026-12-16T18:42:14.6751403Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Write BACKEND_URL into the cluster	2026-12-16T18:42:14.6752649Z   BACKEND_URL: http://172.31.17.156:8080
+deploy	Write BACKEND_URL into the cluster	2026-12-16T18:42:14.6754090Z ##[endgroup]
+deploy	Write BACKEND_URL into the cluster	2026-12-16T18:42:14.6795813Z backend: http://172.31.17.156:8080
+deploy	Write BACKEND_URL into the cluster	2026-12-16T18:42:14.9310879Z configmap/frontend-config configured
+deploy	Apply the manifests with this build's image tag	﻿2026-12-16T18:42:14.9421517Z ##[group]Run sed "s|image: final-frontend:.*|image: final-frontend:sha-5b210fa468f5|" \
+deploy	Apply the manifests with this build's image tag	2026-12-16T18:42:14.9423426Z ^[[36;1msed "s|image: final-frontend:.*|image: final-frontend:sha-5b210fa468f5|" \^[[0m
+deploy	Apply the manifests with this build's image tag	2026-12-16T18:42:14.9425027Z ^[[36;1m  final-project/k8s/frontend.yaml | kubectl apply -f -^[[0m
+deploy	Apply the manifests with this build's image tag	2026-12-16T18:42:14.9429465Z shell: /usr/bin/bash -e {0}
+deploy	Apply the manifests with this build's image tag	2026-12-16T18:42:14.9430460Z env:
+deploy	Apply the manifests with this build's image tag	2026-12-16T18:42:14.9431325Z   CLUSTER: acs730
+deploy	Apply the manifests with this build's image tag	2026-12-16T18:42:14.9432245Z   NS: final-project
+deploy	Apply the manifests with this build's image tag	2026-12-16T18:42:14.9433308Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Apply the manifests with this build's image tag	2026-12-16T18:42:14.9434553Z   BACKEND_URL: http://172.31.17.156:8080
+deploy	Apply the manifests with this build's image tag	2026-12-16T18:42:14.9435870Z ##[endgroup]
+deploy	Apply the manifests with this build's image tag	2026-12-16T18:42:15.1696301Z deployment.apps/frontend configured
+deploy	Apply the manifests with this build's image tag	2026-12-16T18:42:15.3569012Z service/frontend unchanged
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	﻿2026-12-16T18:42:15.3770376Z ##[group]Run if ! kubectl -n "$NS" rollout status deployment/frontend --timeout=120s; then
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:15.3774384Z ^[[36;1mif ! kubectl -n "$NS" rollout status deployment/frontend --timeout=120s; then^[[0m
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:15.3778703Z ^[[36;1m  echo "Rollout failed - rolling back"^[[0m
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:15.3782217Z ^[[36;1m  kubectl -n "$NS" rollout undo deployment/frontend^[[0m
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:15.3785547Z ^[[36;1m  exit 1^[[0m
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:15.3787434Z ^[[36;1mfi^[[0m
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:15.3796501Z shell: /usr/bin/bash -e {0}
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:15.3797907Z env:
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:15.3798796Z   CLUSTER: acs730
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:15.3799789Z   NS: final-project
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:15.3800995Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:15.3802533Z   BACKEND_URL: http://172.31.17.156:8080
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:15.3803783Z ##[endgroup]
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:15.4560021Z Waiting for deployment "frontend" rollout to finish: 1 out of 2 new replicas have been updated...
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:20.5917608Z Waiting for deployment "frontend" rollout to finish: 1 out of 2 new replicas have been updated...
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:20.6930822Z Waiting for deployment "frontend" rollout to finish: 1 out of 2 new replicas have been updated...
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:20.7095135Z Waiting for deployment "frontend" rollout to finish: 1 old replicas are pending termination...
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:26.0021841Z Waiting for deployment "frontend" rollout to finish: 1 old replicas are pending termination...
+deploy	Gate - wait for the rollout; roll back and fail if it does not finish	2026-12-16T18:42:26.0508392Z deployment "frontend" successfully rolled out
+deploy	Smoke test - the frontend must reach the backend VM	﻿2026-12-16T18:42:26.0616048Z ##[group]Run curl -fsS --retry 5 --retry-delay 2 --retry-all-errors --retry-connrefused \
+deploy	Smoke test - the frontend must reach the backend VM	2026-12-16T18:42:26.0617541Z ^[[36;1mcurl -fsS --retry 5 --retry-delay 2 --retry-all-errors --retry-connrefused \^[[0m
+deploy	Smoke test - the frontend must reach the backend VM	2026-12-16T18:42:26.0618817Z ^[[36;1m  http://localhost:30080/ | tee /tmp/app-response.json^[[0m
+deploy	Smoke test - the frontend must reach the backend VM	2026-12-16T18:42:26.0619946Z ^[[36;1mjq -e '.backend_reachable == true' /tmp/app-response.json^[[0m
+deploy	Smoke test - the frontend must reach the backend VM	2026-12-16T18:42:26.0624804Z shell: /usr/bin/bash -e {0}
+deploy	Smoke test - the frontend must reach the backend VM	2026-12-16T18:42:26.0625368Z env:
+deploy	Smoke test - the frontend must reach the backend VM	2026-12-16T18:42:26.0625806Z   CLUSTER: acs730
+deploy	Smoke test - the frontend must reach the backend VM	2026-12-16T18:42:26.0626264Z   NS: final-project
+deploy	Smoke test - the frontend must reach the backend VM	2026-12-16T18:42:26.0626824Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Smoke test - the frontend must reach the backend VM	2026-12-16T18:42:26.0627616Z   BACKEND_URL: http://172.31.17.156:8080
+deploy	Smoke test - the frontend must reach the backend VM	2026-12-16T18:42:26.0628235Z ##[endgroup]
+deploy	Smoke test - the frontend must reach the backend VM	2026-12-16T18:42:26.0943039Z {"backend_reachable":true,"backend_response":{"host":"ip-172-31-17-156.ec2.internal","message":"hello from the VM backend","service":"backend","version":"golden-ami"},"service":"frontend"}
+deploy	Smoke test - the frontend must reach the backend VM	2026-12-16T18:42:26.1017855Z true
+deploy	What is running now	﻿2026-12-16T18:42:26.1100874Z ##[group]Run kubectl -n "$NS" get deployment,pods,svc -o wide
+deploy	What is running now	2026-12-16T18:42:26.1101944Z ^[[36;1mkubectl -n "$NS" get deployment,pods,svc -o wide^[[0m
+deploy	What is running now	2026-12-16T18:42:26.1103088Z ^[[36;1mkubectl -n "$NS" rollout history deployment/frontend | tail -5^[[0m
+deploy	What is running now	2026-12-16T18:42:26.1132525Z shell: /usr/bin/bash -e {0}
+deploy	What is running now	2026-12-16T18:42:26.1133176Z env:
+deploy	What is running now	2026-12-16T18:42:26.1133608Z   CLUSTER: acs730
+deploy	What is running now	2026-12-16T18:42:26.1134119Z   NS: final-project
+deploy	What is running now	2026-12-16T18:42:26.1134697Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	What is running now	2026-12-16T18:42:26.1135475Z   BACKEND_URL: http://172.31.17.156:8080
+deploy	What is running now	2026-12-16T18:42:26.1136099Z ##[endgroup]
+deploy	What is running now	2026-12-16T18:42:26.2062451Z NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                            SELECTOR
+deploy	What is running now	2026-12-16T18:42:26.2064934Z deployment.apps/frontend   2/2     2            2           15m   frontend     final-frontend:sha-5b210fa468f5   app=frontend
+deploy	What is running now	2026-12-16T18:42:26.2071159Z 
+deploy	What is running now	2026-12-16T18:42:26.2072501Z NAME                            READY   STATUS        RESTARTS   AGE   IP            NODE                   NOMINATED NODE   READINESS GATES
+deploy	What is running now	2026-12-16T18:42:26.2074816Z pod/frontend-74dc586b54-v77cb   1/1     Running       0          6s    10.244.0.10   acs730-control-plane   <none>           <none>
+deploy	What is running now	2026-12-16T18:42:26.2077460Z pod/frontend-74dc586b54-wthps   1/1     Running       0          11s   10.244.0.9    acs730-control-plane   <none>           <none>
+deploy	What is running now	2026-12-16T18:42:26.2080045Z pod/frontend-7f85c9899-q866k    1/1     Terminating   0          15m   10.244.0.8    acs730-control-plane   <none>           <none>
+deploy	What is running now	2026-12-16T18:42:26.2080988Z 
+deploy	What is running now	2026-12-16T18:42:26.2081483Z NAME               TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+deploy	What is running now	2026-12-16T18:42:26.2082730Z service/frontend   NodePort   10.96.127.38   <none>        80:30080/TCP   15m   app=frontend
+deploy	What is running now	2026-12-16T18:42:26.3385119Z deployment.apps/frontend 
+deploy	What is running now	2026-12-16T18:42:26.3386130Z REVISION  CHANGE-CAUSE
+deploy	What is running now	2026-12-16T18:42:26.3386703Z 1         <none>
+deploy	What is running now	2026-12-16T18:42:26.3387432Z 2         <none>
+deploy	What is running now	2026-12-16T18:42:26.3387713Z 
+deploy	Post Run actions/checkout@v4	﻿2026-12-16T18:42:26.3751766Z Post job cleanup.
+deploy	Post Run actions/checkout@v4	2026-12-16T18:42:26.5947338Z [command]/usr/bin/git version
+deploy	Post Run actions/checkout@v4	2026-12-16T18:42:26.6031702Z git version 2.50.1
+deploy	Post Run actions/checkout@v4	2026-12-16T18:42:26.6109513Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/22941214-caf2-4a1c-b6d8-25ca20e25ebd/.gitconfig'
+deploy	Post Run actions/checkout@v4	2026-12-16T18:42:26.6112020Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/22941214-caf2-4a1c-b6d8-25ca20e25ebd' before making global git config changes
+deploy	Post Run actions/checkout@v4	2026-12-16T18:42:26.6113951Z Adding repository directory to the temporary git global config as a safe directory
+deploy	Post Run actions/checkout@v4	2026-12-16T18:42:26.6115727Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/acs730-labs/acs730-labs
+deploy	Post Run actions/checkout@v4	2026-12-16T18:42:26.6173660Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy	Post Run actions/checkout@v4	2026-12-16T18:42:26.6239208Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy	Post Run actions/checkout@v4	2026-12-16T18:42:26.6745969Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy	Post Run actions/checkout@v4	2026-12-16T18:42:26.6782694Z http.https://github.com/.extraheader
+deploy	Post Run actions/checkout@v4	2026-12-16T18:42:26.6830393Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+deploy	Post Run actions/checkout@v4	2026-12-16T18:42:26.6850380Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy	Post Run actions/checkout@v4	2026-12-16T18:42:26.7221593Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy	Post Run actions/checkout@v4	2026-12-16T18:42:26.7260188Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy	Complete job	﻿2026-12-16T18:42:26.7807184Z Cleaning up orphan processes
+
+run: 49875050747
+{"conclusion":"success","event":"push","headBranch":"main","headSha":"5b210fa468f5403483bfca4a4a232214ef404ad1"}
