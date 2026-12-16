@@ -1,0 +1,55 @@
+---
+- name: Install the packages the application needs
+  ansible.builtin.dnf:
+    name:
+      - python3
+      - python3-pip
+    state: present
+
+- name: Create the unprivileged service account
+  ansible.builtin.user:
+    name: "{{ app_user }}"
+    system: true
+    create_home: false
+    shell: /sbin/nologin
+
+- name: Create the application directory
+  ansible.builtin.file:
+    path: "{{ app_dir }}"
+    state: directory
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: "0755"
+
+- name: Copy the backend source
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "{{ app_dir }}/{{ item }}"
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: "0644"
+  loop:
+    - app.py
+    - requirements.txt
+  notify: Restart acs730-backend
+
+- name: Install the Python dependencies
+  ansible.builtin.pip:
+    requirements: "{{ app_dir }}/requirements.txt"
+    executable: pip3
+
+- name: Install the systemd unit from a template
+  ansible.builtin.template:
+    src: acs730-backend.service.j2
+    dest: /etc/systemd/system/acs730-backend.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart acs730-backend
+
+- name: Enable the service and make sure it is running
+  ansible.builtin.systemd:
+    name: acs730-backend
+    enabled: true
+    state: started
+    daemon_reload: true

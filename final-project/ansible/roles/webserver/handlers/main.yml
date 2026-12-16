@@ -1,0 +1,6 @@
+---
+- name: Restart acs730-backend
+  ansible.builtin.systemd:
+    name: acs730-backend
+    state: restarted
+    daemon_reload: true

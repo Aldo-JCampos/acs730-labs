@@ -1,0 +1,57 @@
+[0m[1mmodule.web.aws_security_group.web: Creating...[0m[0m
+[0m[1mmodule.web.aws_security_group.web: Creation complete after 2s [id=sg-0d23401515e432ff6][0m
+[0m[1mmodule.web.aws_instance.web[0]: Creating...[0m[0m
+[0m[1mmodule.web.aws_instance.web[0]: Still creating... [10s elapsed][0m[0m
+[0m[1mmodule.web.aws_instance.web[0]: Creation complete after 13s [id=i-09e56449a9b3dcd0f][0m
+[0m[1mmodule.web.aws_cloudwatch_metric_alarm.cpu_high[0]: Creating...[0m[0m
+[0m[1maws_cloudwatch_metric_alarm.status_check: Creating...[0m[0m
+[0m[1mmodule.web.aws_cloudwatch_metric_alarm.cpu_high[0]: Creation complete after 0s [id=acs730-final-dev-cpu-high-0][0m
+[0m[1maws_cloudwatch_metric_alarm.status_check: Creation complete after 0s [id=acs730-final-dev-status-check-failed][0m
+[0m[1m[32m
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+[0m[0m[1m[32m
+Outputs:
+
+[0malarm_names = [
+  "acs730-final-dev-cpu-high-0",
+  "acs730-final-dev-status-check-failed",
+]
+backend_url = "http://172.31.17.156:8080"
+instance_ids = [
+  "i-09e56449a9b3dcd0f",
+]
+private_ips = [
+  "172.31.17.156",
+]
+public_ips = [
+  "54.242.61.33",
+]
+
+=== module source line ===
+5:      source  = "hashicorp/aws"
+29:  source         = "../../modules/web"
+
+=== AMI referenced ===
+1:backend_ami_id = "ami-015f75af5768a65e9"
+
+=== outputs ===
+alarm_names = [
+  "acs730-final-dev-cpu-high-0",
+  "acs730-final-dev-status-check-failed",
+]
+backend_url = "http://172.31.17.156:8080"
+instance_ids = [
+  "i-09e56449a9b3dcd0f",
+]
+private_ips = [
+  "172.31.17.156",
+]
+public_ips = [
+  "54.242.61.33",
+]
+
+=== AMI the running instance was launched from (AWS) ===
+{
+    "InstanceId": "i-09e56449a9b3dcd0f",
+    "ImageId": "ami-015f75af5768a65e9"
+}
