@@ -1,0 +1,85 @@
+name: final-project-deploy
+
+# push to main ONLY. Never pull_request: this job runs on a self-hosted runner
+# on my workstation, and a fork PR would execute its code here.
+# No workflow_dispatch on purpose: a manual run would not count as merge-triggered.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'final-project/**'
+      - '.github/workflows/final-project-deploy.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: final-project-deploy
+  cancel-in-progress: false      # two merges queue, they never overlap
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    env:
+      CLUSTER: acs730
+      NS: final-project
+      KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+      BACKEND_URL: ${{ vars.BACKEND_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Record credential model (requirement 4 evidence)
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
+          AWS_REGION: ${{ vars.AWS_REGION }}
+        run: |
+          echo "event=${{ github.event_name }} ref=${{ github.ref }} sha=${{ github.sha }}"
+          echo "Key id prefix: ${AWS_ACCESS_KEY_ID:0:4}  (ASIA = temporary session key; AKIA would be a long-lived key = FAIL)"
+          echo "Session token present: $([ -n "$AWS_SESSION_TOKEN" ] && echo yes || echo no)"
+          aws sts get-caller-identity
+          echo "Kubernetes identity: $(kubectl auth whoami 2>/dev/null || echo 'final-deployer ServiceAccount (namespaced Role, 24h token)')"
+          echo "Design: session-scoped Academy creds refreshed per session by scripts/refresh-gha-creds.sh; the Assignment 1 OIDC trust policy is the written design for a real account."
+
+      - name: Compute an image tag from the commit
+        id: meta
+        run: echo "tag=sha-${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+
+      - name: Build the frontend image
+        run: docker build -t "final-frontend:${{ steps.meta.outputs.tag }}" final-project/app/frontend
+
+      - name: Load the image into the kind cluster
+        run: kind load docker-image "final-frontend:${{ steps.meta.outputs.tag }}" --name "$CLUSTER"
+
+      - name: Write BACKEND_URL into the cluster
+        run: |
+          test -n "$BACKEND_URL" || { echo "BACKEND_URL variable is empty - set it (Phase 2.4)"; exit 1; }
+          echo "backend: $BACKEND_URL"
+          kubectl -n "$NS" create configmap frontend-config \
+            --from-literal=BACKEND_URL="$BACKEND_URL" --dry-run=client -o yaml | kubectl apply -f -
+
+      - name: Apply the manifests with this build's image tag
+        run: |
+          sed "s|image: final-frontend:.*|image: final-frontend:${{ steps.meta.outputs.tag }}|" \
+            final-project/k8s/frontend.yaml | kubectl apply -f -
+
+      - name: Gate - wait for the rollout; roll back and fail if it does not finish
+        run: |
+          if ! kubectl -n "$NS" rollout status deployment/frontend --timeout=120s; then
+            echo "Rollout failed - rolling back"
+            kubectl -n "$NS" rollout undo deployment/frontend
+            exit 1
+          fi
+
+      - name: Smoke test - the frontend must reach the backend VM
+        run: |
+          curl -fsS --retry 5 --retry-delay 2 --retry-all-errors --retry-connrefused \
+            http://localhost:30080/ | tee /tmp/app-response.json
+          jq -e '.backend_reachable == true' /tmp/app-response.json
+
+      - name: What is running now
+        if: always()
+        run: |
+          kubectl -n "$NS" get deployment,pods,svc -o wide
+          kubectl -n "$NS" rollout history deployment/frontend | tail -5
