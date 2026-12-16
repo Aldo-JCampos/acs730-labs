@@ -3,7 +3,7 @@
 Aldo Campos, ACS730 Cloud Automation, Seneca, 2026-12-16
 
 ## Demo video
-<PASTE LINK HERE - anyone with the link can view>
+https://drive.google.com/file/d/1KeObGpX0sYuMpGDopzFQg6tOYyV-JaAl/view?usp=drive_link
 
 ## 1. Architecture overview
 
