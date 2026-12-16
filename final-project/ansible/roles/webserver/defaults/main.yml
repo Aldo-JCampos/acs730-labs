@@ -1,0 +1,5 @@
+---
+app_user: acs730backend
+app_dir: /opt/acs730-backend
+app_port: 8080
+build_tag: "ansible-converge"
